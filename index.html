@@ -1,389 +1,315 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alex Kade | Cybersecurity Strategist</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+import React, { useState } from 'react';
 
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0a0a0a;
-            color: #e5e7eb; /* Light Gray */
-        }
-        .font-mono {
-            font-family: 'Roboto Mono', monospace;
-        }
-        .glass-effect {
-            background: rgba(16, 16, 16, 0.6);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .text-glow {
-            text-shadow: 0 0 8px rgba(59, 130, 246, 0.8), 0 0 20px rgba(59, 130, 246, 0.5);
-        }
-        .nav-link {
-            position: relative;
-            transition: color 0.3s ease;
-        }
-        .nav-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 2px;
-            bottom: -4px;
-            left: 50%;
-            transform: translateX(-50%);
-            background-color: #3b82f6;
-            transition: width 0.3s ease;
-        }
-        .nav-link.active, .nav-link:hover {
-            color: #3b82f6;
-        }
-        .nav-link.active::after, .nav-link:hover::after {
-            width: 100%;
-        }
-        .section {
-            display: none;
-        }
-        .section.active {
-            display: block;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #111827;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #3b82f6;
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #2563eb;
-        }
-    </style>
-</head>
-<body class="antialiased">
+// Cybersecurity Expert Personal Website - Single-file React component
+// Tailwind CSS is expected to be available in the hosting project.
 
-    <!-- Background decorative elements -->
-    <div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
-        <div class="absolute top-[-50%] left-[-10%] w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl animate-pulse"></div>
-        <div class="absolute bottom-[-50%] right-[-10%] w-[800px] h-[800px] bg-indigo-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-    </div>
+export default function CybersecExpertWebsite() {
+  const [tab, setTab] = useState('about');
 
-    <!-- Header & Navigation -->
-    <header id="header" class="glass-effect fixed top-0 left-0 right-0 z-50">
-        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#home" class="text-2xl font-bold font-mono text-glow">A<span class="text-blue-500">.</span>KADE</a>
-            <nav class="hidden md:flex items-center space-x-8">
-                <a href="#home" class="nav-link active" data-section="home">Home</a>
-                <a href="#about" class="nav-link" data-section="about">About</a>
-                <a href="#expertise" class="nav-link" data-section="expertise">Expertise</a>
-                <a href="#experience" class="nav-link" data-section="experience">Experience</a>
-                <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
-            </nav>
-            <button id="mobile-menu-button" class="md:hidden">
-                <i data-lucide="menu"></i>
+  const expert = {
+    name: 'Arjun Rathore',
+    title: 'Senior Cybersecurity Architect',
+    yearsExperience: 10,
+    location: 'Bengaluru, India',
+    email: 'arjun.rathore@example.com',
+    phone: '+91 98XXXXXXXX',
+    description:
+      "Arjun Rathore is a cybersecurity leader with 10 years of hands-on experience securing enterprise systems, designing resilient architectures, and building blue/red team capabilities. He combines a defensive mindset with offensive experience to design pragmatic security controls, lead incident response, and coach engineering teams to build security-first products.",
+    coreSkills: [
+      'Cloud Security (AWS, Azure)',
+      'Application Security / Secure SDLC',
+      'Threat Hunting & Incident Response',
+      'Purple Teaming & Red Teaming',
+      'Identity & Access Management',
+      'Network Security & Microsegmentation',
+      'Security Architecture & Risk Modeling',
+      'SIEM, EDR, Forensics',
+    ],
+    certifications: [
+      'CISSP',
+      'OSCP',
+      'CCSP',
+      'AWS Security Specialty',
+      'Certified Incident Handler (GCIH)'
+    ],
+    projects: [
+      {
+        title: 'Zero-Trust Migration for Enterprise SaaS',
+        timeframe: '2023 — 2024',
+        summary:
+          'Led a cross-functional program to migrate 120 services to a zero-trust model, implemented service-to-service authentication, and reduced lateral blast radius by 83%.'
+      },
+      {
+        title: 'Managed Detection & Response (MDR) Implementation',
+        timeframe: '2021 — 2022',
+        summary:
+          'Designed SIEM/EDR playbooks, built detection rules, and established SOC runbooks to reduce mean time to detection from days to hours.'
+      },
+      {
+        title: 'Cloud Native Application Hardening',
+        timeframe: '2019 — 2021',
+        summary:
+          'Performed threat modeling, static/dynamic analysis, and secure CI/CD pipelines to remediate critical vulnerabilities across microservices.'
+      }
+    ],
+    publications: [
+      {
+        title: 'Practical Threat Modeling for Modern Apps',
+        publisher: 'Infosec Journal',
+        year: 2022
+      },
+      {
+        title: 'Blueprints for Purple Teaming at Scale',
+        publisher: 'BlueTeam Monthly',
+        year: 2020
+      }
+    ]
+  };
+
+  const tabs = [
+    { id: 'about', label: 'About' },
+    { id: 'expertise', label: 'Expertise' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'research', label: 'Research' },
+    { id: 'speaking', label: 'Talks & Workshops' },
+    { id: 'contact', label: 'Contact' }
+  ];
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900 antialiased">
+      <header className="max-w-6xl mx-auto px-6 py-8 flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="w-14 h-14 bg-gradient-to-br from-indigo-600 to-cyan-400 rounded-full flex items-center justify-center text-white font-bold shadow-lg">AR</div>
+          <div>
+            <h1 className="text-2xl font-extrabold">{expert.name}</h1>
+            <p className="text-sm text-gray-600">{expert.title} • {expert.yearsExperience} years</p>
+          </div>
+        </div>
+        <nav className="hidden md:flex gap-4 items-center">
+          {tabs.map(t => (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={`px-3 py-2 rounded-md text-sm font-medium ${tab === t.id ? 'bg-indigo-600 text-white shadow' : 'text-gray-600 hover:bg-gray-100'}`}>
+              {t.label}
             </button>
-        </div>
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
-             <a href="#home" class="block py-2 nav-link mobile-link active" data-section="home">Home</a>
-             <a href="#about" class="block py-2 nav-link mobile-link" data-section="about">About</a>
-             <a href="#expertise" class="block py-2 nav-link mobile-link" data-section="expertise">Expertise</a>
-             <a href="#experience" class="block py-2 nav-link mobile-link" data-section="experience">Experience</a>
-             <a href="#projects" class="block py-2 nav-link mobile-link" data-section="projects">Projects</a>
-             <a href="#contact" class="block py-2 nav-link mobile-link" data-section="contact">Contact</a>
-        </div>
-    </header>
+          ))}
+          <a href="#contact" onClick={() => setTab('contact')} className="ml-4 inline-block px-4 py-2 bg-cyan-600 text-white rounded-md text-sm font-semibold">Hire / Consult</a>
+        </nav>
+      </header>
 
-    <main class="container mx-auto px-6 pt-24 md:pt-32">
-
-        <!-- Home Section -->
-        <section id="home" class="section active min-h-[calc(100vh-8rem)] flex items-center">
-            <div class="w-full">
-                <p class="text-blue-400 font-mono text-lg">Alex Kade // CISSP, OSCP</p>
-                <h1 class="text-5xl md:text-7xl font-black my-4 leading-tight">Digital Fortress Architect & <br class="hidden md:block">Threat Neutralizer.</h1>
-                <p class="max-w-3xl text-lg text-gray-400">
-                    With over a decade on the front lines of digital warfare, I build resilient security infrastructures and lead elite teams in defending against sophisticated cyber threats. My mission is to secure the digital world, one system at a time.
-                </p>
-                <div class="mt-8">
-                    <a href="#projects" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 inline-block" data-section-link="projects">View My Work</a>
-                    <a href="#contact" class="ml-4 border-2 border-gray-600 hover:border-blue-500 hover:text-blue-500 font-bold py-3 px-6 rounded-lg transition-all inline-block" data-section-link="contact">Get In Touch</a>
-                </div>
+      <main className="max-w-6xl mx-auto px-6 pb-16">
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <aside className="order-2 md:order-1 md:col-span-1 bg-white rounded-2xl p-6 shadow">
+            <div className="flex flex-col items-center text-center">
+              <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Profile" className="w-28 h-28 rounded-full object-cover shadow-md mb-4"/>
+              <h2 className="text-lg font-semibold">{expert.title}</h2>
+              <p className="text-sm text-gray-500">{expert.location} • {expert.yearsExperience} years</p>
             </div>
-        </section>
 
-        <!-- About Section -->
-        <section id="about" class="section py-16">
-            <h2 class="text-4xl font-black mb-2 text-glow">About Me</h2>
-            <p class="font-mono text-blue-400 mb-8">10+ Years of Experience in Cyber Defense</p>
-            <div class="grid grid-cols-1 md:grid-cols-5 gap-12 items-center">
-                <div class="md:col-span-3 text-gray-300 space-y-4 text-lg">
-                    <p>My journey into cybersecurity began not in a classroom, but in the nascent days of the public internet, driven by an insatiable curiosity for how systems communicate—and how they can be broken. This passion evolved into a decade-long career dedicated to the art of digital defense.</p>
-                    <p>I am a strategist at heart, viewing cybersecurity not as a set of tools, but as a dynamic, adversarial game of chess. My approach blends proactive, offensive security tactics with robust, defense-in-depth architectural principles. I specialize in building security programs from the ground up and maturing existing ones to face the relentless evolution of cyber threats.</p>
-                    <p>From leading incident response for multi-billion dollar corporations to conducting penetration tests against hardened government networks, my experience is both broad and deep. I thrive under pressure and am committed to mentoring the next generation of security professionals.</p>
-                </div>
-                <div class="md:col-span-2">
-                    <div class="glass-effect rounded-xl p-6">
-                        <img src="https://placehold.co/400x400/0a0a0a/3b82f6?text=AK" alt="Alex Kade" class="rounded-full mx-auto w-48 h-48 border-4 border-blue-500/50">
-                        <h3 class="text-center text-2xl font-bold mt-4">Alex Kade</h3>
-                        <p class="text-center text-blue-400 font-mono">Principal Security Architect</p>
-                        <div class="flex justify-center space-x-4 mt-4">
-                           <a href="#" class="text-gray-400 hover:text-blue-500"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
-                           <a href="#" class="text-gray-400 hover:text-blue-500"><i data-lucide="github" class="w-6 h-6"></i></a>
-                           <a href="#" class="text-gray-400 hover:text-blue-500"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+            <div className="mt-6">
+              <h3 className="text-sm font-semibold text-gray-700">Contact</h3>
+              <p className="text-sm text-gray-600 mt-2">{expert.email}</p>
+              <p className="text-sm text-gray-600">{expert.phone}</p>
+              <div className="mt-4 flex gap-2 justify-center">
+                <a className="px-3 py-2 text-sm bg-gray-100 rounded-md">Download CV</a>
+                <a className="px-3 py-2 text-sm bg-gray-800 text-white rounded-md">LinkedIn</a>
+              </div>
+            </div>
+
+            <div className="mt-6">
+              <h3 className="text-sm font-semibold text-gray-700">Core Skills</h3>
+              <ul className="mt-3 space-y-2 text-sm text-gray-600">
+                {expert.coreSkills.map((s, i) => (
+                  <li key={i} className="flex items-center gap-3">
+                    <span className="w-2 h-2 bg-indigo-500 rounded-full" /> {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6">
+              <h3 className="text-sm font-semibold text-gray-700">Certifications</h3>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {expert.certifications.map((c, i) => (
+                  <span key={i} className="px-2 py-1 text-xs bg-gray-100 rounded-full">{c}</span>
+                ))}
+              </div>
+            </div>
+          </aside>
+
+          <section className="order-1 md:order-2 md:col-span-2">
+            <div className="bg-white rounded-2xl p-6 shadow">
+              {/* Tab navigation (mobile) */}
+              <div className="md:hidden flex gap-1 mb-4">
+                {tabs.map(t => (
+                  <button key={t.id} onClick={() => setTab(t.id)} className={`flex-1 py-2 rounded-md text-sm font-medium ${tab === t.id ? 'bg-indigo-600 text-white' : 'bg-gray-100 text-gray-700'}`}>
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Content area */}
+              <article className="prose max-w-none">
+                {tab === 'about' && (
+                  <div>
+                    <h2 className="text-2xl font-bold">About</h2>
+                    <p className="mt-3 text-gray-700">{expert.description}</p>
+
+                    <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h4 className="font-semibold">Approach</h4>
+                        <p className="text-sm text-gray-600 mt-2">I take a risk-based, engineering-first approach to security: integrate security into development lifecycles, automate detection and response, and design systems to minimize attack surface while maximizing operational resilience.</p>
+                      </div>
+                      <div className="p-4 bg-gray-50 rounded-lg">
+                        <h4 className="font-semibold">Impact</h4>
+                        <p className="text-sm text-gray-600 mt-2">Results include measurable reductions in incident volume, faster containment times during breaches, and culturally embedded secure engineering practices across teams.</p>
+                      </div>
+                    </div>
+
+                    <div className="mt-8">
+                      <h3 className="font-semibold">Career Timeline</h3>
+                      <ol className="mt-4 border-l-2 border-gray-200">
+                        <li className="pl-4 mb-4">
+                          <div className="text-sm font-semibold">Principal Security Architect — FinTech Corp <span className="text-gray-400">(2022 — Present)</span></div>
+                          <div className="text-sm text-gray-600">Leading cloud security and incident response for critical payments infrastructure.</div>
+                        </li>
+                        <li className="pl-4 mb-4">
+                          <div className="text-sm font-semibold">Security Engineering Lead — Global SaaS (2018 — 2022)</div>
+                          <div className="text-sm text-gray-600">Built product-security teams and secure CI/CD pipelines.</div>
+                        </li>
+                        <li className="pl-4 mb-4">
+                          <div className="text-sm font-semibold">Application Security Engineer — Startup (2015 — 2018)</div>
+                          <div className="text-sm text-gray-600">Appsec, pentesting, and vulnerability management.</div>
+                        </li>
+                      </ol>
+                    </div>
+                  </div>
+                )}
+
+                {tab === 'expertise' && (
+                  <div>
+                    <h2 className="text-2xl font-bold">Expertise</h2>
+                    <p className="mt-3 text-gray-700">Deep practical experience across the security stack. Below are highlighted domains where I lead strategy and delivery.</p>
+
+                    <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {expert.coreSkills.map((skill, i) => (
+                        <div key={i} className="p-4 rounded-lg bg-gradient-to-br from-white to-gray-50 border border-gray-100">
+                          <h4 className="font-semibold">{skill}</h4>
+                          <p className="text-sm text-gray-600 mt-2">Proven record of designing controls, creating tests and playbooks, and operationalizing defenses to ensure production reliability and regulatory compliance.</p>
                         </div>
+                      ))}
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Expertise Section -->
-        <section id="expertise" class="section py-16">
-            <h2 class="text-4xl font-black mb-2 text-glow">Core Expertise</h2>
-            <p class="font-mono text-blue-400 mb-8">A Multi-Disciplinary Skillset</p>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Skill Card 1 -->
-                <div class="glass-effect p-6 rounded-lg border-l-4 border-blue-500 transition-all hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1">
-                    <i data-lucide="shield-alert" class="w-10 h-10 text-blue-400 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">Threat Intelligence & Hunting</h3>
-                    <p class="text-gray-400">Proactively identifying and mitigating threats by analyzing adversary TTPs and hunting for indicators of compromise (IOCs) within the network.</p>
-                </div>
-                <!-- Skill Card 2 -->
-                <div class="glass-effect p-6 rounded-lg border-l-4 border-blue-500 transition-all hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1">
-                    <i data-lucide="swords" class="w-10 h-10 text-blue-400 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">Penetration Testing & Red Teaming</h3>
-                    <p class="text-gray-400">Simulating real-world attacks to identify vulnerabilities in applications, networks, and human elements before malicious actors can exploit them.</p>
-                </div>
-                <!-- Skill Card 3 -->
-                <div class="glass-effect p-6 rounded-lg border-l-4 border-blue-500 transition-all hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1">
-                     <i data-lucide="cloud-cog" class="w-10 h-10 text-blue-400 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">Cloud Security (AWS, Azure)</h3>
-                    <p class="text-gray-400">Designing and implementing secure cloud architectures, focusing on IAM, network security, and compliance in multi-cloud environments.</p>
-                </div>
-                <!-- Skill Card 4 -->
-                <div class="glass-effect p-6 rounded-lg border-l-4 border-blue-500 transition-all hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1">
-                    <i data-lucide="siren" class="w-10 h-10 text-blue-400 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">Incident Response & Forensics</h3>
-                    <p class="text-gray-400">Leading the response to security breaches, from initial detection and containment to eradication, recovery, and post-mortem analysis.</p>
-                </div>
-                <!-- Skill Card 5 -->
-                <div class="glass-effect p-6 rounded-lg border-l-4 border-blue-500 transition-all hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1">
-                    <i data-lucide="lock" class="w-10 h-10 text-blue-400 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">Cryptography & Secure Protocols</h3>
-                    <p class="text-gray-400">Applying cryptographic principles to secure data at rest and in transit, ensuring confidentiality, integrity, and authenticity.</p>
-                </div>
-                 <!-- Skill Card 6 -->
-                <div class="glass-effect p-6 rounded-lg border-l-4 border-blue-500 transition-all hover:shadow-2xl hover:shadow-blue-500/10 hover:-translate-y-1">
-                    <i data-lucide="shield-check" class="w-10 h-10 text-blue-400 mb-4"></i>
-                    <h3 class="text-xl font-bold mb-2">Security Architecture & Engineering</h3>
-                    <p class="text-gray-400">Building defense-in-depth security solutions, integrating technologies like SIEM, SOAR, and EDR into a cohesive defense ecosystem.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience Section -->
-        <section id="experience" class="section py-16">
-             <h2 class="text-4xl font-black mb-2 text-glow">Career Journey</h2>
-            <p class="font-mono text-blue-400 mb-12">A Decade of Defending the Digital Frontier</p>
-            <div class="relative border-l-2 border-blue-500/30">
-                
-                <!-- Timeline Item 1 -->
-                <div class="mb-12 ml-8">
-                    <div class="absolute -left-[11px] mt-1.5 h-5 w-5 rounded-full bg-blue-500 border-4 border-gray-900"></div>
-                    <time class="mb-1 text-sm font-mono leading-none text-blue-400">2020 - Present</time>
-                    <h3 class="text-2xl font-bold text-white">Principal Security Architect</h3>
-                    <p class="text-lg font-medium text-gray-400 mb-2">CyberCorp Inc.</p>
-                    <ul class="list-disc list-inside text-gray-300">
-                        <li>Lead architect for the enterprise-wide zero-trust security framework.</li>
-                        <li>Direct the threat modeling program for all new product developments.</li>
-                        <li>Mentor a team of 8 security engineers and analysts.</li>
-                    </ul>
-                </div>
-
-                <!-- Timeline Item 2 -->
-                <div class="mb-12 ml-8">
-                     <div class="absolute -left-[11px] mt-1.5 h-5 w-5 rounded-full bg-blue-500 border-4 border-gray-900"></div>
-                    <time class="mb-1 text-sm font-mono leading-none text-blue-400">2016 - 2020</time>
-                    <h3 class="text-2xl font-bold text-white">Senior Penetration Tester</h3>
-                    <p class="text-lg font-medium text-gray-400 mb-2">SecureNet Solutions</p>
-                    <ul class="list-disc list-inside text-gray-300">
-                        <li>Led over 50 red team engagements for Fortune 500 clients.</li>
-                        <li>Developed custom exploit tools and attack automation scripts.</li>
-                        <li>Achieved a 95% success rate in breaching client perimeter defenses during engagements.</li>
-                    </ul>
-                </div>
-                
-                 <!-- Timeline Item 3 -->
-                <div class="ml-8">
-                     <div class="absolute -left-[11px] mt-1.5 h-5 w-5 rounded-full bg-blue-500 border-4 border-gray-900"></div>
-                    <time class="mb-1 text-sm font-mono leading-none text-blue-400">2013 - 2016</time>
-                    <h3 class="text-2xl font-bold text-white">Cybersecurity Analyst</h3>
-                    <p class="text-lg font-medium text-gray-400 mb-2">DataGuard Financial</p>
-                    <ul class="list-disc list-inside text-gray-300">
-                        <li>Managed and tuned SIEM systems, reducing false positives by 60%.</li>
-                        <li>First responder for security incidents, including malware outbreaks and phishing campaigns.</li>
-                        <li>Conducted vulnerability assessments and managed the patch management lifecycle.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="section py-16">
-            <h2 class="text-4xl font-black mb-2 text-glow">Signature Projects</h2>
-            <p class="font-mono text-blue-400 mb-8">Innovation in Action</p>
-            <div class="space-y-12">
-                <!-- Project 1 -->
-                <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
-                    <div class="md:col-span-2 rounded-lg overflow-hidden glass-effect">
-                         <img src="https://placehold.co/600x400/0a0a0a/3b82f6?text=Project+Ares" alt="Project Ares" class="object-cover w-full h-full">
+                    <div className="mt-8">
+                      <h3 className="font-semibold">Tools & Platforms</h3>
+                      <div className="mt-3 flex flex-wrap gap-2 text-sm">
+                        {['Splunk', 'Elastic', 'CrowdStrike', 'Palo Alto', 'HashiCorp Vault', 'Kubernetes', 'AWS','Azure','GitHub Advanced Security'].map((t, idx) => (
+                          <span key={idx} className="px-2 py-1 bg-gray-100 rounded-md">{t}</span>
+                        ))}
+                      </div>
                     </div>
-                    <div class="md:col-span-3">
-                        <p class="font-mono text-blue-400">Red Team Engagement</p>
-                        <h3 class="text-3xl font-bold my-2">Project Ares: Adversary Emulation</h3>
-                        <p class="text-gray-300 mb-4">Led a three-month red team operation simulating an APT attack against a major financial institution. The project exposed critical flaws in their incident response protocol and resulted in a complete overhaul of their EDR solution and security awareness training.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-gray-800 text-blue-300 text-xs font-mono px-2 py-1 rounded">C2 Frameworks</span>
-                            <span class="bg-gray-800 text-blue-300 text-xs font-mono px-2 py-1 rounded">Social Engineering</span>
-                            <span class="bg-gray-800 text-blue-300 text-xs font-mono px-2 py-1 rounded">Active Directory</span>
+                  </div>
+                )}
+
+                {tab === 'projects' && (
+                  <div>
+                    <h2 className="text-2xl font-bold">Selected Projects</h2>
+                    <div className="mt-4 space-y-4">
+                      {expert.projects.map((p, i) => (
+                        <div key={i} className="p-4 bg-gray-50 rounded-lg border border-gray-100">
+                          <div className="flex items-start justify-between">
+                            <div>
+                              <h4 className="font-semibold">{p.title}</h4>
+                              <p className="text-sm text-gray-500">{p.timeframe}</p>
+                            </div>
+                            <div className="text-sm text-gray-600">Impact: <strong className="text-gray-800">High</strong></div>
+                          </div>
+                          <p className="mt-3 text-sm text-gray-600">{p.summary}</p>
                         </div>
+                      ))}
                     </div>
-                </div>
-                <!-- Project 2 -->
-                 <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center">
-                     <div class="md:col-span-2 rounded-lg overflow-hidden glass-effect md:order-2">
-                         <img src="https://placehold.co/600x400/0a0a0a/3b82f6?text=Project+Helios" alt="Project Helios" class="object-cover w-full h-full">
+
+                    <div className="mt-6">
+                      <h3 className="font-semibold">Open Source & Tools</h3>
+                      <p className="text-sm text-gray-600 mt-2">Contributed to tooling that automates threat hunting playbooks, and a small static analyzer for insecure Terraform patterns.</p>
                     </div>
-                    <div class="md:col-span-3 md:order-1">
-                        <p class="font-mono text-blue-400">Cloud Security</p>
-                        <h3 class="text-3xl font-bold my-2">Project Helios: Secure Cloud Migration</h3>
-                        <p class="text-gray-300 mb-4">Architected and executed the secure migration of over 200 business-critical applications to a hybrid AWS environment for a healthcare provider. Implemented a robust CI/CD pipeline with integrated security scanning (SAST/DAST) and comprehensive logging and monitoring.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="bg-gray-800 text-blue-300 text-xs font-mono px-2 py-1 rounded">AWS</span>
-                            <span class="bg-gray-800 text-blue-300 text-xs font-mono px-2 py-1 rounded">Infrastructure-as-Code</span>
-                            <span class="bg-gray-800 text-blue-300 text-xs font-mono px-2 py-1 rounded">DevSecOps</span>
+                  </div>
+                )}
+
+                {tab === 'research' && (
+                  <div>
+                    <h2 className="text-2xl font-bold">Research & Writing</h2>
+                    <p className="mt-3 text-gray-700">I publish practical research focused on making defensive operations reproducible and measurable.</p>
+                    <div className="mt-4 space-y-3">
+                      {expert.publications.map((pub, i) => (
+                        <div key={i} className="p-3 rounded-md bg-gray-50 border border-gray-100">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <div className="text-sm font-semibold">{pub.title}</div>
+                              <div className="text-xs text-gray-500">{pub.publisher} • {pub.year}</div>
+                            </div>
+                            <a className="text-sm text-indigo-600">Read</a>
+                          </div>
                         </div>
+                      ))}
                     </div>
-                </div>
+
+                    <div className="mt-6">
+                      <h3 className="font-semibold">Labs & Templates</h3>
+                      <p className="text-sm text-gray-600 mt-2">Public labs for purple team exercises and templates for incident response runbooks available on request.</p>
+                    </div>
+                  </div>
+                )}
+
+                {tab === 'speaking' && (
+                  <div>
+                    <h2 className="text-2xl font-bold">Talks & Workshops</h2>
+                    <p className="mt-3 text-gray-700">I run workshops and keynotes aimed at engineering leaders and security teams to build pragmatic defensive programs.</p>
+                    <ul className="mt-4 list-disc list-inside text-gray-700 space-y-2">
+                      <li>"Operationalizing Threat Hunting" — DEFCON Track (2024)</li>
+                      <li>"Secure CI/CD for Cloud Native" — SecCon Asia (2023)</li>
+                      <li>Hands-on Purple Team Workshop — Company Offsites (2022 — Present)</li>
+                    </ul>
+                  </div>
+                )}
+
+                {tab === 'contact' && (
+                  <div id="contact">
+                    <h2 className="text-2xl font-bold">Get in touch</h2>
+                    <p className="mt-3 text-gray-700">Available for advisory, incident response retainers, and speaking engagements.</p>
+
+                    <form className="mt-6 grid grid-cols-1 gap-4 max-w-xl">
+                      <input className="p-3 rounded-md border border-gray-200" placeholder="Your name" />
+                      <input className="p-3 rounded-md border border-gray-200" placeholder="Email" />
+                      <input className="p-3 rounded-md border border-gray-200" placeholder="Subject" />
+                      <textarea className="p-3 rounded-md border border-gray-200" rows={5} placeholder="Message" />
+                      <div className="flex items-center gap-4">
+                        <button type="button" className="px-4 py-2 bg-indigo-600 text-white rounded-md">Send message</button>
+                        <a href={`mailto:${expert.email}`} className="text-sm text-gray-600">Or email directly</a>
+                      </div>
+                    </form>
+
+                    <div className="mt-6">
+                      <h4 className="font-semibold">Availability</h4>
+                      <p className="text-sm text-gray-600 mt-2">Open for 1:1 advisory and contract work. Typical response within 48 hours for initial queries.</p>
+                    </div>
+                  </div>
+                )}
+              </article>
             </div>
+
+            <div className="mt-6 flex gap-4 items-center">
+              <button onClick={() => setTab('projects')} className="px-4 py-2 bg-gray-800 text-white rounded-md">View Projects</button>
+              <button onClick={() => setTab('speaking')} className="px-4 py-2 border border-gray-200 rounded-md">Speaking & Workshops</button>
+            </div>
+          </section>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="section py-16">
-            <div class="text-center max-w-2xl mx-auto">
-                <h2 class="text-4xl font-black mb-2 text-glow">Let's Connect</h2>
-                <p class="font-mono text-blue-400 mb-8">Open to new challenges and collaborations</p>
-                <p class="text-gray-300 text-lg mb-8">
-                    I am currently available for consulting engagements, advisory roles, and speaking opportunities. If you're looking to bolster your organization's security posture or need an expert perspective on complex cyber challenges, feel free to reach out.
-                </p>
-                <a href="mailto:contact@alexkade.dev" class="text-2xl font-mono text-white bg-blue-600 hover:bg-blue-700 rounded-lg px-8 py-4 inline-block transition-transform transform hover:scale-105">
-                   contact<span class="text-blue-300">@</span>alexkade.dev
-                </a>
-            </div>
-        </section>
-
-    </main>
-    
-    <footer class="text-center py-8 mt-16 border-t border-white/10">
-        <p class="text-gray-500">&copy; 2024 Alex Kade. All Rights Reserved.</p>
-        <p class="text-gray-600 text-sm">Crafted with passion and secure code.</p>
-    </footer>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            lucide.createIcons();
-
-            const sections = document.querySelectorAll('.section');
-            const navLinks = document.querySelectorAll('.nav-link');
-            const mobileLinks = document.querySelectorAll('.mobile-link');
-            
-            // Function to handle section switching
-            function showSection(sectionId) {
-                // Update URL hash without jumping
-                if (history.pushState) {
-                    history.pushState(null, null, '#' + sectionId);
-                } else {
-                    location.hash = '#' + sectionId;
-                }
-                
-                // Toggle active classes
-                sections.forEach(section => {
-                    if (section.id === sectionId) {
-                        section.classList.add('active');
-                    } else {
-                        section.classList.remove('active');
-                    }
-                });
-
-                navLinks.forEach(link => {
-                    if (link.dataset.section === sectionId) {
-                        link.classList.add('active');
-                    } else {
-                        link.classList.remove('active');
-                    }
-                });
-            }
-
-            // Handle nav link clicks
-            navLinks.forEach(link => {
-                link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const sectionId = link.dataset.section;
-                    showSection(sectionId);
-                    
-                    // Close mobile menu if open
-                    const mobileMenu = document.getElementById('mobile-menu');
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                    }
-                });
-            });
-
-            // Handle other links pointing to sections
-            document.querySelectorAll('a[data-section-link]').forEach(link => {
-                 link.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const sectionId = link.dataset.sectionLink;
-                    showSection(sectionId);
-                    // Scroll to the top of the section smoothly
-                    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth', block: 'start' });
-                 });
-            });
-            
-            // Mobile Menu Toggle
-            const mobileMenuButton = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenuButton.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-            
-            // Check initial hash on page load
-            const initialHash = window.location.hash.substring(1);
-            if (initialHash) {
-                // Small delay to ensure content is laid out before scrolling
-                setTimeout(() => {
-                    showSection(initialHash);
-                    const targetElement = document.getElementById(initialHash);
-                    if(targetElement) {
-                       // We scroll to the header to account for its fixed height
-                       document.getElementById('header').scrollIntoView();
-                    }
-                }, 100);
-            } else {
-                showSection('home');
-            }
-        });
-    </script>
-</body>
-</html>
+        <footer className="mt-16 text-center text-sm text-gray-500">
+          <div className="max-w-2xl mx-auto">© {new Date().getFullYear()} {expert.name} — Cybersecurity Architect. All rights reserved.</div>
+        </footer>
+      </main>
+    </div>
+  );
+}
